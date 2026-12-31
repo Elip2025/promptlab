@@ -1,230 +1,445 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
-<title>PromptLab, a prompt-structuring app | Ellie Piroozi</title>
-<meta name="description" content="Build a clear, structured prompt step by step. Runs in your browser; no AI model is called.">
-<link rel="canonical" href="https://elpiro.design/lab/promptlab/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PromptLab, a prompt-structuring app | Ellie Piroozi">
-<meta property="og:description" content="Build a clear, structured prompt step by step. Runs in your browser; no AI model is called.">
-<meta property="og:url" content="https://elpiro.design/lab/promptlab/">
-<meta property="og:image" content="https://elpiro.design/assets/og/promptlab.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PromptLab, a prompt-structuring app | Ellie Piroozi">
-<meta property="og:site_name" content="Ellie Piroozi">
-<meta name="twitter:image" content="https://elpiro.design/assets/og/promptlab.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
-<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/shared.css">
-</head>
-<body>
-<a class="skip" href="#builder">Skip to the prompt builder</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
-</svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>PromptLab, a prompt-structuring app | Ellie Piroozi</title>
+    <meta
+      name="description"
+      content="Build a clear, structured prompt step by step. Runs in your browser; no AI model is called."
+    />
+    <link rel="canonical" href="https://elpiro.design/lab/promptlab/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PromptLab, a prompt-structuring app | Ellie Piroozi" />
+    <meta
+      property="og:description"
+      content="Build a clear, structured prompt step by step. Runs in your browser; no AI model is called."
+    />
+    <meta property="og:url" content="https://elpiro.design/lab/promptlab/" />
+    <meta property="og:image" content="https://elpiro.design/assets/og/promptlab.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PromptLab, a prompt-structuring app | Ellie Piroozi" />
+    <meta property="og:site_name" content="Ellie Piroozi" />
+    <meta name="twitter:image" content="https://elpiro.design/assets/og/promptlab.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/shared.css" />
+  </head>
+  <body>
+    <a class="skip" href="#builder">Skip to the prompt builder</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path
+          d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"
+        />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4M12 16h.01" />
+      </symbol>
+    </svg>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="https://elpiro.design/">Ellie Piroozi</a>
-    <nav class="nav" aria-label="Main">
-      <a href="https://elpiro.design/#work" class="keep">Work</a>
-      <a href="https://elpiro.design/#lab" aria-current="page">Apps &amp; Lab</a>
-      <a href="https://elpiro.design/about/" class="keep">About</a>
-      <a href="https://elpiro.design/contact/" class="pill">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="app-hero">
-    <div class="wrap app-hero-grid">
-      <div>
-        <p class="eyebrow">ELPiro Lab · App 01</p>
-        <h1 style="view-transition-name:title-promptlab"><span class="sym" aria-hidden="true" style="view-transition-name:mark-promptlab">Pl</span>PromptLab</h1>
-        <p class="lead">Turn a vague request into a clear, structured prompt. Pick a starting point, fill in five building blocks and copy the result into any AI tool you already use.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#play">Start building<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn" href="#teams">For teams and enterprises</a>
-        </div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="https://elpiro.design/">Ellie Piroozi</a>
+        <nav class="nav" aria-label="Main">
+          <a href="https://elpiro.design/#work" class="keep">Work</a>
+          <a href="https://elpiro.design/#lab" aria-current="page">Apps &amp; Lab</a>
+          <a href="https://elpiro.design/about/" class="keep">About</a>
+          <a href="https://elpiro.design/contact/" class="pill">Contact</a>
+        </nav>
       </div>
-      <nav class="page-map" aria-label="On this page">
-        <p class="pm-h">On this page</p>
-        <ol>
-          <li><a href="#play"><span>01</span><b>Play</b><small>Pick a starting point, fill five blocks, copy</small></a></li>
-          <li><a href="#how-it-works"><span>02</span><b>How it works</b><small>The method and its limits</small></a></li>
-          <li><a href="#teams"><span>03</span><b>For teams</b><small>Use it in your organisation</small></a></li>
-        </ol>
-        <p class="pm-note">Rule-based, no AI calls: runs in your browser and nothing you type is sent or stored. A clearer structure often helps, but no tool can guarantee better answers. Avoid pasting confidential or personal information.</p>
-      </nav>
-    </div>
-  </section>
+    </header>
 
-  <section class="chapter play" id="play" aria-labelledby="play-h">
-    <div class="wrap">
-      <header class="ch-head"><span class="ch-n">01</span><div><h2 id="play-h">Play</h2><p>Pick a starting point, fill in the building blocks, then copy your prompt.</p></div></header>
-      <div class="play-frame">
-        <div class="play-bar">
-          <span class="play-step">Prompt builder · 3 steps</span>
-          <div class="bar-right"><a class="pill-btn" href="#preview">View prompt</a></div>
-        </div>
-        <div class="play-body">
-      <div class="pl-step1">
-      <h3 class="part-h" id="s1"><span class="pn">1</span>Choose a starting point<span class="tipw"><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip1"><span aria-hidden="true">?</span><span class="vh">What is a starting point?</span></button><span class="bubble" id="pl-tip1" role="note" hidden>A ready-made example for a common task. It fills the building blocks for you, so you only adjust them. Pick Start from scratch for empty fields.</span></span></h3>
-      <div class="filters" id="filters" role="group" aria-label="Filter templates by area"></div>
-      <ul class="tpls" id="tpls" aria-label="Templates"></ul>
-      </div>
-
-    <div class="ws" id="builder">
-      <div>
-        <h3 class="part-h" id="s2"><span class="pn">2</span>Fill in the building blocks<span class="tipw"><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip2"><span aria-hidden="true">?</span><span class="vh">What is a building block?</span></button><span class="bubble" id="pl-tip2" role="note" hidden>Five labelled parts of a good prompt: role, objective, context, constraints and output format. Required blocks are marked; optional ones add precision.</span></span></h3>
-        <form class="fields" id="form" novalidate>
-          <div class="field" data-f="role">
-            <div class="field-top"><label for="f-role">Role</label><span class="opt">Optional</span></div>
-            <p class="hint" id="h-role">Who should the AI act as? This sets expertise and tone.</p>
-            <input type="text" id="f-role" name="role" aria-describedby="h-role" placeholder="e.g. an experienced product manager" maxlength="200">
-            <div class="ideas" data-for="role" role="group" aria-label="Role ideas"></div>
-          </div>
-          <div class="field" data-f="objective">
-            <div class="field-top"><label for="f-objective">Objective</label><span class="req">Required</span></div>
-            <p class="hint" id="h-objective">What exactly should it do? Start with a verb.</p>
-            <textarea id="f-objective" name="objective" aria-describedby="h-objective e-objective" required rows="2" maxlength="600" placeholder="e.g. Summarise the report below for a busy manager"></textarea>
-            <div class="ideas" data-for="objective" role="group" aria-label="Objective starters"></div>
-            <p class="err" id="e-objective"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Add an objective so the AI knows what to do.</p>
-          </div>
-          <div class="field" data-f="context">
-            <div class="field-top"><label for="f-context">Context</label><span class="req">Required</span></div>
-            <p class="hint" id="h-context">Background the AI can't guess: audience, situation, source material.</p>
-            <textarea id="f-context" name="context" aria-describedby="h-context e-context" required rows="4" maxlength="2000" placeholder="e.g. The report covers a fictional app launch. Readers are team leads with five minutes."></textarea>
-            <div class="ideas" data-for="context" role="group" aria-label="Context ideas"></div>
-            <p class="err" id="e-context"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Add some context, even one sentence about who it's for.</p>
-          </div>
-          <fieldset class="field" data-f="constraints">
-            <div class="field-top"><legend>Constraints</legend><span class="opt">Optional</span></div>
-            <p class="hint" id="h-constraints">Tap common rules, or write your own (one per line).</p>
-            <div class="chips" id="chips" aria-describedby="h-constraints"></div>
-            <label class="vh" for="f-constraints">Your own constraints, one per line</label>
-            <textarea id="f-constraints" name="constraints" rows="2" maxlength="800" placeholder="e.g. Use British English"></textarea>
-          </fieldset>
-          <fieldset class="field" data-f="format">
-            <div class="field-top"><legend id="l-format">Output format</legend><span class="req">Required</span></div>
-            <p class="hint">How should the answer look?</p>
-            <div class="chips" id="formats" role="radiogroup" aria-labelledby="l-format" aria-describedby="e-format"></div>
-            <p class="err" id="e-format"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Pick an output format.</p>
-          </fieldset>
-          <div class="field" data-f="example" hidden>
-            <div class="field-top"><label for="f-example">Example of a good answer</label><span class="opt">Optional</span></div>
-            <p class="hint" id="h-example">One short example often helps more than extra instructions. Paste or write one.</p>
-            <textarea id="f-example" name="example" aria-describedby="h-example" rows="3" maxlength="1500" placeholder="e.g. Subject: Quick feedback on the onboarding checklist?"></textarea>
-          </div>
-          <label class="switch"><input type="checkbox" id="f-ask"><span><b>Ask me questions first</b><small>Adds an instruction for the AI to ask up to 3 questions before it answers. Useful when you're not sure what it needs to know.</small></span></label>
-          <div class="fields-foot">
-            <p><span id="req-count">0 of 3</span> required blocks filled</p>
-            <button type="button" class="link-btn" id="reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Clear all</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="preview-col" id="preview">
-        <h3 class="part-h" id="s3"><span class="pn">3</span>Review, edit and copy<span class="tipw"><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip3"><span aria-hidden="true">?</span><span class="vh">What is this preview?</span></button><span class="bubble" id="pl-tip3" role="note" hidden>Your prompt, assembled as you type. Compare it with the vague version, edit the text directly if you like, then copy it into any AI tool.</span></span></h3>
-        <div class="frame" role="region" aria-labelledby="s3">
-          <div class="frame-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="ttl">prompt.txt</span>
-            <div class="seg" role="group" aria-label="Show">
-              <button type="button" aria-pressed="true" data-view="mine">Yours</button>
-              <button type="button" aria-pressed="false" data-view="vague">Vague version</button>
+    <main id="top">
+      <section class="app-hero">
+        <div class="wrap app-hero-grid">
+          <div>
+            <p class="eyebrow">ELPiro Lab · App 01</p>
+            <h1 style="view-transition-name: title-promptlab">
+              <span class="sym" aria-hidden="true" style="view-transition-name: mark-promptlab">Pl</span>PromptLab
+            </h1>
+            <p class="lead">
+              Turn a vague request into a clear, structured prompt. Pick a starting point, fill in five building blocks
+              and copy the result into any AI tool you already use.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#play"
+                >Start building<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn" href="#teams">For teams and enterprises</a>
             </div>
           </div>
-          <div class="meter" id="meter" aria-label="Building blocks included"></div>
-          <div class="banner" id="banner" role="status"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span>You edited the text directly, so field changes no longer update it.</span><button type="button" class="link-btn" id="rebuild">Rebuild from fields</button></div>
-          <div class="out" id="out">
-            <pre id="pre" tabindex="0" aria-label="Assembled prompt"></pre>
-            <label class="vh" for="edit">Edit the prompt text</label>
-            <textarea id="edit" spellcheck="true"></textarea>
+          <nav class="page-map" aria-label="On this page">
+            <p class="pm-h">On this page</p>
+            <ol>
+              <li>
+                <a href="#play"
+                  ><span>01</span><b>Play</b><small>Pick a starting point, fill five blocks, copy</small></a
+                >
+              </li>
+              <li>
+                <a href="#how-it-works"><span>02</span><b>How it works</b><small>The method and its limits</small></a>
+              </li>
+              <li>
+                <a href="#teams"><span>03</span><b>For teams</b><small>Use it in your organisation</small></a>
+              </li>
+            </ol>
+            <p class="pm-note">
+              Rule-based, no AI calls: runs in your browser and nothing you type is sent or stored. A clearer structure
+              often helps, but no tool can guarantee better answers. Avoid pasting confidential or personal information.
+            </p>
+          </nav>
+        </div>
+      </section>
+
+      <section class="chapter play" id="play" aria-labelledby="play-h">
+        <div class="wrap">
+          <header class="ch-head">
+            <span class="ch-n">01</span>
+            <div>
+              <h2 id="play-h">Play</h2>
+              <p>Pick a starting point, fill in the building blocks, then copy your prompt.</p>
+            </div>
+          </header>
+          <div class="play-frame">
+            <div class="play-bar">
+              <span class="play-step">Prompt builder · 3 steps</span>
+              <div class="bar-right"><a class="pill-btn" href="#preview">View prompt</a></div>
+            </div>
+            <div class="play-body">
+              <div class="pl-step1">
+                <h3 class="part-h" id="s1">
+                  <span class="pn">1</span>Choose a starting point<span class="tipw"
+                    ><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip1">
+                      <span aria-hidden="true">?</span><span class="vh">What is a starting point?</span></button
+                    ><span class="bubble" id="pl-tip1" role="note" hidden
+                      >A ready-made example for a common task. It fills the building blocks for you, so you only adjust
+                      them. Pick Start from scratch for empty fields.</span
+                    ></span
+                  >
+                </h3>
+                <div class="filters" id="filters" role="group" aria-label="Filter templates by area"></div>
+                <ul class="tpls" id="tpls" aria-label="Templates"></ul>
+              </div>
+
+              <div class="ws" id="builder">
+                <div>
+                  <h3 class="part-h" id="s2">
+                    <span class="pn">2</span>Fill in the building blocks<span class="tipw"
+                      ><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip2">
+                        <span aria-hidden="true">?</span><span class="vh">What is a building block?</span></button
+                      ><span class="bubble" id="pl-tip2" role="note" hidden
+                        >Five labelled parts of a good prompt: role, objective, context, constraints and output format.
+                        Required blocks are marked; optional ones add precision.</span
+                      ></span
+                    >
+                  </h3>
+                  <form class="fields" id="form" novalidate>
+                    <div class="field" data-f="role">
+                      <div class="field-top"><label for="f-role">Role</label><span class="opt">Optional</span></div>
+                      <p class="hint" id="h-role">Who should the AI act as? This sets expertise and tone.</p>
+                      <input
+                        type="text"
+                        id="f-role"
+                        name="role"
+                        aria-describedby="h-role"
+                        placeholder="e.g. an experienced product manager"
+                        maxlength="200"
+                      />
+                      <div class="ideas" data-for="role" role="group" aria-label="Role ideas"></div>
+                    </div>
+                    <div class="field" data-f="objective">
+                      <div class="field-top">
+                        <label for="f-objective">Objective</label><span class="req">Required</span>
+                      </div>
+                      <p class="hint" id="h-objective">What exactly should it do? Start with a verb.</p>
+                      <textarea
+                        id="f-objective"
+                        name="objective"
+                        aria-describedby="h-objective e-objective"
+                        required
+                        rows="2"
+                        maxlength="600"
+                        placeholder="e.g. Summarise the report below for a busy manager"
+                      ></textarea>
+                      <div class="ideas" data-for="objective" role="group" aria-label="Objective starters"></div>
+                      <p class="err" id="e-objective">
+                        <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Add an objective so the AI
+                        knows what to do.
+                      </p>
+                    </div>
+                    <div class="field" data-f="context">
+                      <div class="field-top">
+                        <label for="f-context">Context</label><span class="req">Required</span>
+                      </div>
+                      <p class="hint" id="h-context">
+                        Background the AI can't guess: audience, situation, source material.
+                      </p>
+                      <textarea
+                        id="f-context"
+                        name="context"
+                        aria-describedby="h-context e-context"
+                        required
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="e.g. The report covers a fictional app launch. Readers are team leads with five minutes."
+                      ></textarea>
+                      <div class="ideas" data-for="context" role="group" aria-label="Context ideas"></div>
+                      <p class="err" id="e-context">
+                        <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Add some context, even one
+                        sentence about who it's for.
+                      </p>
+                    </div>
+                    <fieldset class="field" data-f="constraints" aria-labelledby="l-constraints">
+                      <div class="field-top">
+                        <span class="lgd" id="l-constraints">Constraints</span><span class="opt">Optional</span>
+                      </div>
+                      <p class="hint" id="h-constraints">Tap common rules, or write your own (one per line).</p>
+                      <div class="chips" id="chips" aria-describedby="h-constraints"></div>
+                      <label class="vh" for="f-constraints">Your own constraints, one per line</label>
+                      <textarea
+                        id="f-constraints"
+                        name="constraints"
+                        rows="2"
+                        maxlength="800"
+                        placeholder="e.g. Use British English"
+                      ></textarea>
+                    </fieldset>
+                    <fieldset class="field" data-f="format" aria-labelledby="l-format">
+                      <div class="field-top">
+                        <span class="lgd" id="l-format">Output format</span><span class="req">Required</span>
+                      </div>
+                      <p class="hint">How should the answer look?</p>
+                      <div
+                        class="chips"
+                        id="formats"
+                        role="radiogroup"
+                        aria-labelledby="l-format"
+                        aria-describedby="e-format"
+                      ></div>
+                      <p class="err" id="e-format">
+                        <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Pick an output format.
+                      </p>
+                    </fieldset>
+                    <div class="field" data-f="example" hidden>
+                      <div class="field-top">
+                        <label for="f-example">Example of a good answer</label><span class="opt">Optional</span>
+                      </div>
+                      <p class="hint" id="h-example">
+                        One short example often helps more than extra instructions. Paste or write one.
+                      </p>
+                      <textarea
+                        id="f-example"
+                        name="example"
+                        aria-describedby="h-example"
+                        rows="3"
+                        maxlength="1500"
+                        placeholder="e.g. Subject: Quick feedback on the onboarding checklist?"
+                      ></textarea>
+                    </div>
+                    <label class="switch"
+                      ><input type="checkbox" id="f-ask" /><span
+                        ><b>Ask me questions first</b
+                        ><small
+                          >Adds an instruction for the AI to ask up to 3 questions before it answers. Useful when you're
+                          not sure what it needs to know.</small
+                        ></span
+                      ></label
+                    >
+                    <div class="fields-foot">
+                      <p><span id="req-count">0 of 3</span> required blocks filled</p>
+                      <button type="button" class="link-btn" id="reset">
+                        <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg> Clear all
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="preview-col" id="preview">
+                  <h3 class="part-h" id="s3">
+                    <span class="pn">3</span>Review, edit and copy<span class="tipw"
+                      ><button type="button" class="qm" aria-expanded="false" aria-controls="pl-tip3">
+                        <span aria-hidden="true">?</span><span class="vh">What is this preview?</span></button
+                      ><span class="bubble" id="pl-tip3" role="note" hidden
+                        >Your prompt, assembled as you type. Compare it with the vague version, edit the text directly
+                        if you like, then copy it into any AI tool.</span
+                      ></span
+                    >
+                  </h3>
+                  <div class="frame" role="region" aria-labelledby="s3">
+                    <div class="frame-bar">
+                      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ttl">prompt.txt</span>
+                      <div class="seg" role="group" aria-label="Show">
+                        <button type="button" aria-pressed="true" data-view="mine">Yours</button>
+                        <button type="button" aria-pressed="false" data-view="vague">Vague version</button>
+                      </div>
+                    </div>
+                    <div class="meter" id="meter" role="group" aria-label="Building blocks included"></div>
+                    <div class="banner" id="banner" role="status">
+                      <svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg
+                      ><span>You edited the text directly, so field changes no longer update it.</span
+                      ><button type="button" class="link-btn" id="rebuild">Rebuild from fields</button>
+                    </div>
+                    <div class="out" id="out">
+                      <pre id="pre" tabindex="0" aria-label="Assembled prompt"></pre>
+                      <label class="vh" for="edit">Edit the prompt text</label>
+                      <textarea id="edit" spellcheck="true"></textarea>
+                    </div>
+                    <div class="actions">
+                      <button type="button" class="btn btn-primary btn-sm" id="copy">
+                        <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy prompt
+                      </button>
+                      <button type="button" class="btn btn-sm" id="share">
+                        <svg class="icon" aria-hidden="true"><use href="#i-link" /></svg> Share link
+                      </button>
+                      <button type="button" class="btn btn-sm" id="editBtn" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg> <span>Edit text</span>
+                      </button>
+                      <span class="count" id="count">0 words</span>
+                    </div>
+                  </div>
+                  <p class="status" id="status" role="status" aria-live="polite"></p>
+                  <section class="next" id="next" aria-labelledby="next-h" hidden>
+                    <h3 id="next-h">Next step: keep going</h3>
+                    <p>
+                      Once the AI has answered, paste one of these into the same chat. Breaking work into steps usually
+                      works better than one giant prompt.
+                    </p>
+                    <ul id="next-list"></ul>
+                  </section>
+                  <h3 class="tips-h" id="tips-h" tabindex="-1" hidden>Make it stronger <small id="tips-n"></small></h3>
+                  <ul class="tips" id="tips" aria-labelledby="tips-h"></ul>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="actions">
-            <button type="button" class="btn btn-primary btn-sm" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy prompt</button>
-            <button type="button" class="btn btn-sm" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Share link</button>
-            <button type="button" class="btn btn-sm" id="editBtn" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg> <span>Edit text</span></button>
-            <span class="count" id="count">0 words</span>
+        </div>
+      </section>
+
+      <section class="chapter how" id="how-it-works" aria-labelledby="how">
+        <div class="wrap">
+          <header class="ch-head">
+            <span class="ch-n">02</span>
+            <div>
+              <h2 id="how">How it works</h2>
+              <p>The method behind PromptLab, and what it cannot do.</p>
+            </div>
+          </header>
+          <div class="how-grid">
+            <div>
+              <h3>Five building blocks</h3>
+              <p>
+                Role, objective, context, constraints and output format are common elements in published prompting
+                guides. PromptLab puts each in its own labelled section so nothing important is left for the model to
+                guess.
+              </p>
+            </div>
+            <div>
+              <h3>Simple rules, no model</h3>
+              <p>
+                The prompt is assembled with plain JavaScript in your browser. Hints come from a few transparent checks,
+                such as "is the objective very short?". They check structure, not quality.
+              </p>
+            </div>
+            <div>
+              <h3>Limitations</h3>
+              <ul>
+                <li>No AI model is called, so PromptLab can't test or score answers.</li>
+                <li>
+                  Nothing is saved on a server. Reloading clears your work, unless you open it from a share link (the
+                  prompt is kept in the link itself).
+                </li>
+                <li>Templates are generic examples with fictional content.</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <section class="next" id="next" aria-labelledby="next-h" hidden>
-          <h3 id="next-h">Next step: keep going</h3>
-          <p>Once the AI has answered, paste one of these into the same chat. Breaking work into steps usually works better than one giant prompt.</p>
-          <ul id="next-list"></ul>
-        </section>
-        <h3 class="tips-h" id="tips-h" tabindex="-1" hidden>Make it stronger <small id="tips-n"></small></h3>
-        <ul class="tips" id="tips" aria-labelledby="tips-h"></ul>
-      </div>
-    </div>
+      </section>
+      <section class="chapter teams for-teams-wrap" id="teams" aria-labelledby="teams-h">
+        <div class="wrap">
+          <header class="ch-head">
+            <span class="ch-n">03</span>
+            <div>
+              <h2 id="teams-h">For teams and enterprises</h2>
+              <p>Bring PromptLab, or an app like it, to your organisation.</p>
+            </div>
+          </header>
+          <aside class="for-teams">
+            <div>
+              <h3 id="ft-pl" class="ft-h">PromptLab for your organisation</h3>
+              <p>Give every team a prompt builder that already speaks your language.</p>
+              <ul>
+                <li>Template libraries for your teams’ recurring tasks, written in your terminology.</li>
+                <li>Your guidelines built in: tone, policies and what must never go into a prompt.</li>
+                <li>Adapted to the AI tools your company already uses, running in the browser.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="ft-actions">
+                <a class="btn btn-primary" href="https://cal.com/ellie-p-tngyf8/20min" target="_blank" rel="noopener"
+                  >Book a 20-minute call <span aria-hidden="true">↗</span
+                  ><span class="sr-only"> (opens in a new tab)</span></a
+                >
+                <a class="btn" href="https://elpiro.design/contact/">Get in touch</a>
+              </div>
+              <p class="ft-note">Or ask about a new app built around your own workflow.</p>
+            </div>
+          </aside>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter how" id="how-it-works" aria-labelledby="how">
-    <div class="wrap">
-      <header class="ch-head"><span class="ch-n">02</span><div><h2 id="how">How it works</h2><p>The method behind PromptLab, and what it cannot do.</p></div></header>
-      <div class="how-grid">
-        <div><h3>Five building blocks</h3><p>Role, objective, context, constraints and output format are common elements in published prompting guides. PromptLab puts each in its own labelled section so nothing important is left for the model to guess.</p></div>
-        <div><h3>Simple rules, no model</h3><p>The prompt is assembled with plain JavaScript in your browser. Hints come from a few transparent checks, such as "is the objective very short?". They check structure, not quality.</p></div>
-        <div><h3>Limitations</h3><ul><li>No AI model is called, so PromptLab can't test or score answers.</li><li>Nothing is saved on a server. Reloading clears your work, unless you open it from a share link (the prompt is kept in the link itself).</li><li>Templates are generic examples with fictional content.</li></ul></div>
-      </div>
-    </div>
-  </section>
-  <section class="chapter teams for-teams-wrap" id="teams" aria-labelledby="teams-h">
-    <div class="wrap">
-      <header class="ch-head"><span class="ch-n">03</span><div><h2 id="teams-h">For teams and enterprises</h2><p>Bring PromptLab, or an app like it, to your organisation.</p></div></header>
-      <aside class="for-teams">
-        <div>
-          <h3 id="ft-pl" class="ft-h">PromptLab for your organisation</h3>
-          <p>Give every team a prompt builder that already speaks your language.</p>
-          <ul><li>Template libraries for your teams’ recurring tasks, written in your terminology.</li><li>Your guidelines built in: tone, policies and what must never go into a prompt.</li><li>Adapted to the AI tools your company already uses, running in the browser.</li></ul>
+      </section>
+      <section class="lab-hire" aria-labelledby="hire-promptlab">
+        <div class="lab-hire-in">
+          <p class="lab-hire-k">Why I built it</p>
+          <p>
+            Vague requests get vague answers. I scoped PromptLab as a rule-based tool with no AI calls, so it runs free
+            in the browser, sends no data anywhere and still teaches the five building blocks that make a prompt clear.
+          </p>
+          <h2 id="hire-promptlab">Hiring for a product or Scrum Master role?</h2>
+          <p class="lab-hire-btns">
+            <a class="btn btn-primary" href="https://elpiro.design/contact/">Contact me</a>
+            <a class="btn" href="https://elpiro.design/about/#at-a-glance">See my experience</a>
+          </p>
         </div>
-        <div>
-        <div class="ft-actions">
-          <a class="btn btn-primary" href="https://cal.com/ellie-p-tngyf8/20min" target="_blank" rel="noopener">Book a 20-minute call <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="btn" href="https://elpiro.design/contact/">Get in touch</a>
-        </div>
-        <p class="ft-note">Or ask about a new app built around your own workflow.</p>
+      </section>
+    </main>
+
+    <aside class="mbar" aria-label="Quick actions">
+      <a class="btn btn-sm" href="#preview">View prompt</a>
+      <button type="button" class="btn btn-primary btn-sm" id="copy2">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy
+      </button>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© Ellie Piroozi · ELPiro Lab</span><a href="https://elpiro.design/#lab">← All apps</a>
       </div>
-      </aside>
-    </div>
-  </section>
-<section class="lab-hire" aria-labelledby="hire-promptlab">
-  <div class="lab-hire-in">
-    <p class="lab-hire-k">Why I built it</p>
-    <p>Vague requests get vague answers. I scoped PromptLab as a rule-based tool with no AI calls, so it runs free in the browser, sends no data anywhere and still teaches the five building blocks that make a prompt clear.</p>
-    <h2 id="hire-promptlab">Hiring for a product or Scrum Master role?</h2>
-    <p class="lab-hire-btns"><a class="btn btn-primary" href="https://elpiro.design/contact/">Contact me</a> <a class="btn" href="https://elpiro.design/about/#at-a-glance">See my experience</a></p>
-  </div>
-</section>
-</main>
+    </footer>
 
-<aside class="mbar" aria-label="Quick actions">
-  <a class="btn btn-sm" href="#preview">View prompt</a>
-  <button type="button" class="btn btn-primary btn-sm" id="copy2"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
-</aside>
-
-<footer class="site-footer"><div class="wrap"><span>© Ellie Piroozi · ELPiro Lab</span><a href="https://elpiro.design/#lab">← All apps</a></div></footer>
-
-<script src="js/templates.js"></script>
-<script src="js/app.js"></script>
-<script src="js/to-top.js" data-accent="#7c3aed" data-avoid=".mbar" defer></script>
-<script src="js/help-tips.js" defer></script>
-</body>
+    <script src="js/templates.js"></script>
+    <script src="js/follow-ups.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/to-top.js" data-accent="#7c3aed" data-avoid=".mbar" defer></script>
+    <script src="js/help-tips.js" defer></script>
+  </body>
 </html>

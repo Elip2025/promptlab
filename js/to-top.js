@@ -33,35 +33,46 @@
   btn.setAttribute('aria-label', 'Back to top');
   btn.hidden = true;
   btn.style.setProperty('--to-top-accent', accent);
-  btn.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path class="arr" d="M24 31V17M17 23l7-7 7 7"/></svg>';
+  btn.innerHTML =
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path class="arr" d="M24 31V17M17 23l7-7 7 7"/></svg>';
   document.body.appendChild(btn);
   const ring = btn.querySelector('.ring');
 
   let queued = false;
   const update = () => {
     queued = false;
-    const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight,
+      y = scrollY;
     btn.hidden = y < Math.min(600, innerHeight * 0.8);
     // Lift above anything we'd cover: footer links/buttons and sticky bottom bars in the button's column.
     btn.style.setProperty('--to-top-lift', '0px');
     const base = btn.hidden ? null : btn.getBoundingClientRect();
     let lift = 0;
     if (base) {
-      const rects = [...document.querySelectorAll(avoid)].filter(el => !btn.contains(el))
+      const rects = [...document.querySelectorAll(avoid)]
+        .filter(el => !btn.contains(el))
         .map(el => el.getBoundingClientRect())
         .filter(r => r.height && r.right >= base.left - 8 && r.left <= base.right + 8);
       // Repeat until nothing overlaps (clearing one item can land the button on the next one up).
       for (let pass = 0, moved = true; moved && pass < 6; pass++) {
         moved = false;
         for (const r of rects) {
-          if (r.top < base.bottom - lift + 8 && r.bottom > base.top - lift - 8) { lift = base.bottom - r.top + 10; moved = true; }
+          if (r.top < base.bottom - lift + 8 && r.bottom > base.top - lift - 8) {
+            lift = base.bottom - r.top + 10;
+            moved = true;
+          }
         }
       }
     }
     btn.style.setProperty('--to-top-lift', lift + 'px');
     ring.style.strokeDashoffset = String(100 - (max > 0 ? Math.min(100, (y / max) * 100) : 0));
   };
-  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  const onScroll = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
   update();

@@ -1,0 +1,14 @@
+{
+  "name": "promptlab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build a clear, structured prompt step by step. Runs in your browser; no AI model is called.",
+  "homepage": "https://elpiro.design/lab/promptlab/",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test tests/content.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
